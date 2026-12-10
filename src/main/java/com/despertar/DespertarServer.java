@@ -37,7 +37,7 @@ public class DespertarServer implements ModInitializer {
     /** Ticks de espera tras entrar (para que cargue el terreno). */
     private static final int ESPERA = 60;
     /** Duración de la secuencia en ticks (debe coincidir con Despertar.TOTAL en el cliente). */
-    private static final int DURACION = 780;
+    private static final int DURACION = 900;
 
     private static final Set<UUID> vistos = new HashSet<>();
     private static final Map<UUID, Integer> pendientes = new HashMap<>();

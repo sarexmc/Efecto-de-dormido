@@ -8,7 +8,7 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 
-/** Dibuja párpados difuminados, tinte turquesa, líneas de luz y los textos. */
+/** Dibuja los párpados difuminados, un tinte muy leve y (opcional) los subtítulos. Todo lo demás es el Minecraft real. */
 public final class DespertarOverlay {
     private static final int BLACK = 0xFF000000;
     private static final int CLEAR = 0x00000000;
@@ -25,35 +25,13 @@ public final class DespertarOverlay {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
 
-        float tinte = Despertar.tinte(t);
+        float tinte = Despertar.tinte(t) * Despertar.TINTE_INTENSIDAD;
         if (tinte > 0.01f) ctx.fill(0, 0, w, h, argb((int) (tinte * 255), 0x1E, 0x8E, 0x9B));
 
-        lineas(ctx, t, w, h);
         parpados(ctx, t, w, h);
         textos(ctx, t, w, h);
 
         RenderSystem.disableBlend();
-    }
-
-    /** Líneas curvas de luz que barren la pantalla, como en el video. */
-    private static void lineas(DrawContext ctx, float t, int w, int h) {
-        float la = Despertar.lineas(t);
-        if (la < 0.02f) return;
-        int n = 9;
-        float cy = h / 2f;
-        for (int i = 0; i < n; i++) {
-            float x0 = (w * i / (float) n + t * 0.25f) % w;
-            float curva = 0.10f + (i - 4) * 0.025f;
-            int a = (int) (80 * la * (0.55f + 0.45f * (float) Math.sin(t * 0.05f + i * 1.7f)));
-            if (a < 3) continue;
-            int color = argb(a, 255, 255, 255);
-            for (int y = 0; y < h; y += 2) {
-                float dy = (y - cy) / h;
-                int x = (int) (x0 + dy * w * 0.14f + dy * dy * w * curva);
-                if (x < 0 || x >= w) continue;
-                ctx.fill(x, y, x + 1, y + 2, color);
-            }
-        }
     }
 
     /** Elipse de visión con bordes difuminados; se abre como unos párpados. */

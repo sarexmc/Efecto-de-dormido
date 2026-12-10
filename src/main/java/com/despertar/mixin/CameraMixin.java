@@ -28,11 +28,21 @@ public abstract class CameraMixin {
         // respiración
         pitch += (float) Math.sin(t * 0.09f) * 1.2f * (1f - blend);
         float yaw = focused.getYaw(tickDelta) + Despertar.yaw(t) + (float) Math.sin(t * 0.04f) * 2f * (1f - blend);
-        this.setRotation(yaw, pitch);
 
         // Acostado -> se incorpora ligeramente -> se levanta
         float levantar = Despertar.levantar(t);
         double dy = -1.35 * (1.0 - levantar) + Math.sin(t * 0.09f) * 0.012;
+
+        // Gateo: la cámara se mece con cada tirón de brazo
+        float c = Despertar.gatear(t);
+        if (c > 0.001f) {
+            float fase = (t - Despertar.CRAWL_INICIO) * (float) (2 * Math.PI) / Despertar.CRAWL_CICLO;
+            pitch += (float) Math.cos(fase * 2f) * 1.3f * c;
+            yaw += (float) Math.sin(fase) * 2.5f * c;
+            dy += -0.035 * Math.abs(Math.cos(fase)) * c;
+        }
+
+        this.setRotation(yaw, pitch);
         Vec3d p = this.getPos();
         this.setPos(p.x, p.y + dy, p.z);
     }

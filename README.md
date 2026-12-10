@@ -17,3 +17,6 @@ Subtítulos (apagados por defecto): SUBTITULOS en Despertar.java; textos en asse
 Tiempos, giros de cabeza, manos: Despertar.java (líneas de tiempo al inicio).
 
 Compilar: sube a GitHub; el workflow genera el .jar en Actions -> Artifacts.
+
+Gateo: Despertar.java (CRAWL_IMPULSO = cuánto avanza, CRAWL_CICLO = velocidad de los tirones)
+       HeldItemRendererMixin.transformar() = posición de las manos/brazos
