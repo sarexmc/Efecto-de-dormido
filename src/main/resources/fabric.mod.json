@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "despertar",
+  "version": "${version}",
+  "name": "Despertar",
+  "description": "Intro cinematográfica la primera vez que un jugador entra al servidor: despierta de un sueño.",
+  "authors": ["Sarex"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.despertar.DespertarServer"],
+    "client": ["com.despertar.DespertarMod"]
+  },
+  "mixins": [ { "config": "despertar.mixins.json", "environment": "client" } ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

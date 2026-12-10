@@ -1,0 +1,6 @@
+Audios de la secuencia (ya procesados a .ogg):
+  voz.ogg         -> narración (34 s), empieza en el tick VOZ_TICK de Despertar.java
+  respiracion.ogg -> respiración agitada, suena al inicio y otra vez al incorporarse
+  musica.ogg      -> intro de la canción (50 s con fundidos), suena al empezar
+Volúmenes (sutiles): VOL_VOZ, VOL_RESP, VOL_MUSICA en Despertar.java
+  zumbido.ogg     -> zumbido de oídos (19 s, sube y se apaga), empieza en ZUMBIDO_TICK; VOL_ZUMBIDO

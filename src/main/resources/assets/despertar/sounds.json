@@ -1,0 +1,6 @@
+{
+  "voz": { "sounds": [ { "name": "despertar:voz", "stream": true } ] },
+  "respiracion": { "sounds": ["despertar:respiracion"] },
+  "zumbido": { "sounds": ["despertar:zumbido"] },
+  "musica": { "sounds": [ { "name": "despertar:musica", "stream": true } ] }
+}
